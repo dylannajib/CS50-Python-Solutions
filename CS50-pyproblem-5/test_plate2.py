@@ -20,6 +20,7 @@ def test_punc_validity():
         random.shuffle(plate)
         assert not is_valid("".join(plate))
 
+
 def test_length_validity():
     assert not is_valid("GABAGOOL")
     assert not is_valid("E")
