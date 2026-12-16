@@ -1,18 +1,14 @@
-def ear():
-    i = input("\n")
-    return i
-
-def shorten():
-    i = ear()
+def shorten(i):
     vowels = ["a", "i", "u", "e", "o", "A", "I", "U", "E", "O"]
     for vowel in vowels:
         i = i.replace(vowel, "")
     ae = i
     return ae
 
-def mouth():
-    ae = shorten()
+def main():
+    i = input("\n")
+    ae = shorten(i)
     print(f"\nYn: {ae}\n")
 
 if __name__ == "__main__":
-    mouth()
+    main()
