@@ -20,7 +20,7 @@ def pizza_check(exofile):
         else:
             sys.exit("[ERR: Invalid command-line argument]")
     except FileNotFoundError:
-        sys.exit("[ERR: File/directory does not exist]")
+        sys.exit("[ERR: File/directory not found]")
         
 def pizza_box(exofile):
     if pizza_check(exofile) == True:
