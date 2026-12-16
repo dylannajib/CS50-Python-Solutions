@@ -22,6 +22,7 @@ def main():
             print("Invalid\n")
 
 def is_valid(plate):
+    puncs = list(string.punctuation)
     if not plate.isupper():
         return False
     if len(plate) < 2 or len(plate) > 6:
@@ -35,15 +36,20 @@ def is_valid(plate):
         middle = len(plate)//2
     elif len(plate) % 2 != 0:
         middle = len(plate)//2 + 1
-
     if not plate[0:middle].isalpha():
         return False
+    
     for num in plate:
         if num.isdigit():
             if num == "0":
                 return False
+            if not isinstance(plate[-1], (int, float)):
+                return False
             break
-           
+
+    if any(punc in plate for punc in puncs):
+        return False
+    
     return True
 
 main()
