@@ -32,8 +32,8 @@ def spellmagic(victim, effect):
             vicnames = [row[0] for row in csv.reader(vicfile) if row]
             vicfile.seek(0)
             vichouse = [row[1] for row in csv.reader(vicfile) if row]
-            fname = [vicname.split(", ")[0] for vicname in vicnames]
-            lname = [vicname.split(", ")[1] for vicname in vicnames]
+            fname = [vicname.split(", ")[0] for vicname in vicnames[1:]]
+            lname = [vicname.split(", ")[1] for vicname in vicnames[1:]]
             return fname, lname, vichouse
 
 def spellcast():
@@ -55,8 +55,8 @@ def spellcast():
         
         with open(effect, "w", newline="") as effect:
             rower = csv.writer(effect)
-            rower.writerow(["Name", "Surname", "House"])
-            rower.writerows(zip(fname[1:], lname[1:], vichouse[1:]))
+            rower.writerow(["name", "surname", "house"])
+            rower.writerows((zip(fname[1:], lname[1:], vichouse[1:])))
 
         print(f"\nScourgified {vicreceipt} --> {efreceipt}\n")
 
