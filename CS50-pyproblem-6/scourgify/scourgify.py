@@ -1,5 +1,4 @@
 import os, sys, csv
-from tabulate import tabulate
 
 def spellcheck(victim, effect):
     try:
